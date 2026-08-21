@@ -1,4 +1,7 @@
+
 # PassForge — Password & PIN Generator
+
+<img width="798" height="478" alt="preview" src="https://github.com/user-attachments/assets/f9e202e5-db43-4e60-ac73-ffa150405b37" />
 
 > 🇬🇧 **[English](#-english)** | 🇵🇱 **[Polski](#-polski)**
 
