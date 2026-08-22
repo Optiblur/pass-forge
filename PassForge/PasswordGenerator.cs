@@ -12,14 +12,18 @@ namespace PassForge
         private const string SpecialChars = "!@#$%^&*()_+-=[]{}|;:,.<>?";
 
         private int _length;
+        private const int MinLength = 4;
+        private const int MaxLength = 64;
 
         public int Length
         {
             get => _length;
             set
             {
-                if (value < 4) _length = 4;
-                else _length = value;
+                if (value < MinLength || value > MaxLength)
+                    throw new ArgumentOutOfRangeException(
+                        nameof(value), $"Length must be between {MinLength} and {MaxLength}.");
+                _length = value;
             }
         }
 
@@ -48,7 +52,7 @@ namespace PassForge
 
             if (allowedChars.Length == 0)
             {
-                allowedChars.Append(LowercaseChars);
+                throw new InvalidOperationException("At least one character type must be selected.");
             }
 
             StringBuilder result = new StringBuilder();

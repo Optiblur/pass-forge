@@ -19,12 +19,13 @@ namespace PassForge
 
         private void trackBar1_Scroll(object sender, EventArgs e)
         {
-            lblLengthValue.Text = trackBarLength.Value.ToString();
             lblLengthValue.Text = $"Length: {trackBarLength.Value}";
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
+            try
+            {
             var generator = new PasswordGenerator();
 
             generator.Length = trackBarLength.Value;
@@ -34,6 +35,16 @@ namespace PassForge
             generator.IncludeSpecialChars = chkSpecialChars.Checked;
 
             txtGeneratedPassword.Text = generator.Generate();
+            }
+            catch(ArgumentOutOfRangeException ex)
+            {
+                MessageBox.Show(ex.Message, "Invalid password length", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "No options selected",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnCopy_Click(object sender, EventArgs e)

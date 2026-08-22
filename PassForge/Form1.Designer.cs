@@ -66,7 +66,7 @@
             // trackBarLength
             // 
             this.trackBarLength.Location = new System.Drawing.Point(50, 163);
-            this.trackBarLength.Maximum = 32;
+            this.trackBarLength.Maximum = 64;
             this.trackBarLength.Minimum = 4;
             this.trackBarLength.Name = "trackBarLength";
             this.trackBarLength.Size = new System.Drawing.Size(443, 45);
