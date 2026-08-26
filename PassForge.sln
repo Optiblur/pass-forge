@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36623.8 d17.14
+VisualStudioVersion = 17.14.36623.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PassForge", "PassForge\PassForge.csproj", "{62CABADD-5E12-48F3-B06C-3E6588C9C32D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PassForge.Tests", "PassForge.Tests\PassForge.Tests.csproj", "{68706838-89A1-423C-87C0-2B52667BAA18}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{62CABADD-5E12-48F3-B06C-3E6588C9C32D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62CABADD-5E12-48F3-B06C-3E6588C9C32D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{62CABADD-5E12-48F3-B06C-3E6588C9C32D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68706838-89A1-423C-87C0-2B52667BAA18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68706838-89A1-423C-87C0-2B52667BAA18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68706838-89A1-423C-87C0-2B52667BAA18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68706838-89A1-423C-87C0-2B52667BAA18}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 
 namespace PassForge
 {
-    internal class PasswordGenerator
+    public class PasswordGenerator
     {
         private const string LowercaseChars = "abcdefghijklmnopqrstuvwxyz";
         private const string UppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
