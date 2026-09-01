@@ -60,14 +60,18 @@ namespace PassForge
             using (var rng = new RNGCryptoServiceProvider())
             {
                 byte[] buffer = new byte[4];
+                uint zone = (uint.MaxValue / (uint)allowedChars.Length) * (uint)allowedChars.Length;
 
                 for (int i = 0; i < Length; i++)
                 {
-                    rng.GetBytes(buffer);
-                    uint randomNumber = BitConverter.ToUInt32(buffer, 0);
+                    uint randomNumber;
+                    do
+                    {
+                        rng.GetBytes(buffer);
+                        randomNumber = BitConverter.ToUInt32(buffer, 0);
+                    } while (randomNumber >= zone);
 
                     int index = (int)(randomNumber % (uint)allowedChars.Length);
-
                     result.Append(allowedChars[index]);
                 }
             }
