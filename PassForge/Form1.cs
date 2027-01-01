@@ -26,19 +26,34 @@ namespace PassForge
         {
             try
             {
-            var generator = new PasswordGenerator();
+                lstGeneratedPasswords.Items.Clear();
 
-            generator.Length = trackBarLength.Value;
-            generator.IncludeLowercase = chkLowercase.Checked;
-            generator.IncludeUppercase = chkUppercase.Checked;
-            generator.IncludeDigits = chkDigits.Checked;
-            generator.IncludeSpecialChars = chkSpecialChars.Checked;
+                var generator = new PasswordGenerator();
+                generator.Length = trackBarLength.Value;
+                generator.IncludeLowercase = chkLowercase.Checked;
+                generator.IncludeUppercase = chkUppercase.Checked;
+                generator.IncludeDigits = chkDigits.Checked;
+                generator.IncludeSpecialChars = chkSpecialChars.Checked;
 
-            txtGeneratedPassword.Text = generator.Generate();
+                for (int i = 0; i < trackBarCount.Value; i++)
+                {
+                    lstGeneratedPasswords.Items.Add(generator.Generate());
+                }
+                int maxWidth = 0;
+                foreach (var item in lstGeneratedPasswords.Items)
+                {
+                    int itemWidth = TextRenderer.MeasureText(item.ToString(), lstGeneratedPasswords.Font).Width;
+                    if (itemWidth > maxWidth)
+                        maxWidth = itemWidth;
+                }
+                lstGeneratedPasswords.HorizontalExtent = maxWidth;
+                double entropy = generator.CalculateEntropy();
+                lblEntropyValue.Text = $"Entropia: {entropy:F1} bitów";
             }
-            catch(ArgumentOutOfRangeException ex)
+            catch (ArgumentOutOfRangeException ex)
             {
-                MessageBox.Show(ex.Message, "Invalid password length", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(ex.Message, "Invalid password length",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (InvalidOperationException ex)
             {
@@ -49,10 +64,43 @@ namespace PassForge
 
         private void btnCopy_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtGeneratedPassword.Text))
+            if (lstGeneratedPasswords.SelectedItem != null)
             {
-                Clipboard.SetText(txtGeneratedPassword.Text);
+                Clipboard.SetText(lstGeneratedPasswords.SelectedItem.ToString());
             }
+            else
+            {
+                MessageBox.Show("Select the entry from the list that you want to copy.",
+                    "Not selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void trackBarCount_Scroll(object sender, EventArgs e)
+        {
+            lblCountValue.Text = $"Amount: {trackBarCount.Value}";
+        }
+
+        private void btnCopyAll_Click_Click(object sender, EventArgs e)
+        {
+            if (lstGeneratedPasswords.Items.Count == 0)
+            {
+                MessageBox.Show("Brak haseł do skopiowania.", "Pusta lista",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            StringBuilder allPasswords = new StringBuilder();
+            foreach (var item in lstGeneratedPasswords.Items)
+            {
+                allPasswords.AppendLine(item.ToString());
+            }
+
+            Clipboard.SetText(allPasswords.ToString());
+        }
+
+        private void btnClearList_Click(object sender, EventArgs e)
+        {
+            lstGeneratedPasswords.Items.Clear();
         }
     }
 }

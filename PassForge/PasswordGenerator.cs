@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Text;
 using System.Security.Cryptography;
+using System.Text;
 
 namespace PassForge
 {
@@ -41,7 +41,7 @@ namespace PassForge
             IncludeSpecialChars = false;
         }
 
-        public string Generate()
+        private string BuildAllowedChars()
         {
             StringBuilder allowedChars = new StringBuilder();
 
@@ -55,6 +55,12 @@ namespace PassForge
                 throw new InvalidOperationException("At least one character type must be selected.");
             }
 
+            return allowedChars.ToString();
+        }
+
+        public string Generate()
+        {
+            string allowedChars = BuildAllowedChars();
             StringBuilder result = new StringBuilder();
 
             using (var rng = new RNGCryptoServiceProvider())
@@ -77,6 +83,12 @@ namespace PassForge
             }
 
             return result.ToString();
+        }
+
+        public double CalculateEntropy()
+        {
+            string allowedChars = BuildAllowedChars();
+            return Length * Math.Log(allowedChars.Length, 2);
         }
     }
 }
